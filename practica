@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "patronymy.h"
+
+int main() {
+    char apellido[20];
+    char apellidos[50][50];
+    char respuesta;
+    int contadorApellidos = 0;
+    int contadorPatronomicos = 0;
+    int patronomico;
+    int apellidoMasRepetido = 0;
+    int indiceMasRepetido = 0;
+    float porcentajePatronomicos;
+    float porcentajeNormales;
+
+    do {
+        printf("Ingrese un apellido: ");
+        scanf("%s", apellido);
+
+        for (int i = 0; i < 20; i++) {
+            apellidos[contadorApellidos][i] = apellido[i];
+        }
+
+        patronomico = 0;
+
+        for (int i = 0; i < MAX_PATRONYMIC_DB; i++) {
+            if (strcmp(apellido, PATRONYMIC_DB[i]) == 0) {
+                patronomico = 1;
+            }
+        }
+
+        if (patronomico == 1) {
+            printf("El apellido %s es patronimico\n", apellido);
+            contadorPatronomicos++;
+        } else {
+            printf("El apellido %s no es patronimico\n", apellido);
+        }
+
+        contadorApellidos++;
+
+        printf("Desea registrar otro apellido? (s/n): ");
+        scanf(" %c", &respuesta);
+
+    } while (respuesta == 's');
+
+    for (int i = 0; i < contadorApellidos; i++) {
+        int contadorTotal = 0;
+        for (int j = 0; j < contadorApellidos; j++) {
+            if (strcmp(apellidos[i], apellidos[j]) == 0) {
+                contadorTotal++;
+            }
+        }
+
+        if (contadorTotal > apellidoMasRepetido) {
+            apellidoMasRepetido = contadorTotal;
+            indiceMasRepetido = i;
+        }
+    }
+
+    porcentajePatronomicos = (contadorPatronomicos * 100.0) / contadorApellidos;
+    porcentajeNormales = 100.0 - porcentajePatronomicos;
+
+    printf("\n E-Apellidos consultados: %d", contadorApellidos);
+    printf("\n A-El apellido %s se repitio %d veces", apellidos[indiceMasRepetido], apellidoMasRepetido);
+    printf("\n B-Apellido mas repetido: %s", apellidos[indiceMasRepetido]);
+    printf("\n C-Porcentaje Patronimicos: %.2f%%", porcentajePatronomicos);
+    printf("\n D-Porcentaje No Patronimicos: %.2f%%", porcentajeNormales);
+
+    return 0;
+}
